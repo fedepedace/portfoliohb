@@ -539,7 +539,7 @@ footer {
         </div>
       </div>
       <div style="overflow-x:auto;">
-      <table style="min-width:820px;">
+      <table style="min-width:900px;">
         <thead>
           <tr>
             <th class="sortable-th" onclick="sortTable('bonos','ticker')" style="cursor:pointer;user-select:none;">Ticker <span id="sort-icon-bonos-ticker" style="opacity:0.4;">⇕</span></th>
@@ -549,6 +549,7 @@ footer {
             <th>Mercado</th>
             <th class="sortable-th" onclick="sortTable('bonos','monto')" style="cursor:pointer;user-select:none;">Monto <span id="sort-icon-bonos-monto" style="opacity:0.4;">⇕</span></th>
             <th class="sortable-th" onclick="sortTable('bonos','pnl')" style="cursor:pointer;user-select:none;">P&amp;L % <span id="sort-icon-bonos-pnl" style="opacity:0.4;">⇕</span></th>
+            <th>P&amp;L $</th>
             <th>Tipo</th>
           </tr>
         </thead>
@@ -705,19 +706,19 @@ try {
   ];
   state.cedears = [];
   state.bonos = [
-    { id: uid(), ticker:'AE38',  name:'Bono Arg. 2038',              qty:872289, current:1275.0, entry:1195.879, currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'AL29',  name:'Bono Arg. 2029',         qty:30720,  current:984.2,  entry:915.144,   currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'AL30',  name:'Bono Arg. 2030',         qty:159044, current:975.5,  entry:868.287,  currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'AL41',  name:'Bono Arg. 2041',          qty:1142696, current:1175.1, entry:886.310,  currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'AO28',  name:'Bono Tes. 2028',     qty:60914,  current:1465.9, entry:1353.681, currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'BA37D', name:'Prov. BsAs 2037', qty:171819,  current:1180.0, entry:1118.261, currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'BB37D', name:'Pcia. BsAs 2037',      qty:42119,  current:1195.0, entry:1126.965, currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'GD29',  name:'Bono Arg. 2029',       qty:480,    current:1008.5,  entry:926.0,  currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'GD30',  name:'Bono Arg. 2030',     qty:91380,   current:999.5,  entry:931.61,  currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'GD38',  name:'Bono Arg. 2038',         qty:46602,  current:1348.0, entry:1248.6,  currency:'ARS', tipo:'HD' },
-    { id: uid(), ticker:'GD41',  name:'Bono Arg. 2041',     qty:797285,     current:1198.0, entry:1050.023, currency:'ARS' },
-    { id: uid(), ticker:'TX28',  name:'CER 2028',       qty:6740582,    current:16.75,   entry:17.642,    currency:'ARS', tipo:'CER' },
-    { id: uid(), ticker:'TZXM9', name:'CER 03/29', qty:44456751, current:0.8798, entry:0.829, currency:'ARS', tipo:'CER' },
+    { id: uid(), ticker:'AE38',  name:'Bono Arg. 2038',              qty:872289, current:1260.0, entry:1195.879, currency:'ARS', tipo:'HD', cobros:33176516 },
+    { id: uid(), ticker:'AL29',  name:'Bono Arg. 2029',         qty:30720,  current:839,  entry:915.144,   currency:'ARS', tipo:'HD', cobros:4836740 },
+    { id: uid(), ticker:'AL30',  name:'Bono Arg. 2030',         qty:159044, current:853.70,  entry:868.287,  currency:'ARS', tipo:'HD', cobros:20010580 },
+    { id: uid(), ticker:'AL41',  name:'Bono Arg. 2041',          qty:1142696, current:1175,  entry:886.310,  currency:'ARS', tipo:'HD', cobros:30423110 },
+    { id: uid(), ticker:'AO28',  name:'Bono Tes. 2028',     qty:60914,  current:1465.9, entry:1353.681, currency:'ARS', tipo:'HD', cobros:0 },
+    { id: uid(), ticker:'BA37D', name:'Prov. BsAs 2037', qty:171819,  current:1180.0, entry:1118.261, currency:'ARS', tipo:'HD', cobros:0 },
+    { id: uid(), ticker:'BB37D', name:'Pcia. BsAs 2037',      qty:42119,  current:1195.0, entry:1126.965, currency:'ARS', tipo:'HD', cobros:0 },
+    { id: uid(), ticker:'GD29',  name:'Bono Arg. 2029',       qty:480,    current:1008.5,  entry:926.0,  currency:'ARS', tipo:'HD', cobros:0 },
+    { id: uid(), ticker:'GD30',  name:'Bono Arg. 2030',     qty:91380,   current:878.10,  entry:931.61,  currency:'ARS', tipo:'HD', cobros:11497191 },
+    { id: uid(), ticker:'GD38',  name:'Bono Arg. 2038',         qty:46602,  current:1323.60, entry:1248.6,  currency:'ARS', tipo:'HD', cobros:1772472 },
+    { id: uid(), ticker:'GD41',  name:'Bono Arg. 2041',     qty:797285,     current:1187,   entry:1050.023, currency:'ARS', cobros:21226900 },
+    { id: uid(), ticker:'TX28',  name:'CER 2028',       qty:6740582,    current:16.75,   entry:17.642,    currency:'ARS', tipo:'CER', cobros:0 },
+    { id: uid(), ticker:'TZXM9', name:'CER 03/29', qty:44456751, current:0.8798, entry:0.829, currency:'ARS', tipo:'CER', cobros:0 },
   ];
   save();
 } // fin bloque datos
@@ -747,7 +748,20 @@ function bonoUSD(r) {
   // Precio en % del VN, valor nominal en USD
   return (r.qty||0)*(r.current||0)/100;
 }
-function bonoPnl(r) { if(!r.entry||!r.current) return null; return (r.current-r.entry)/r.entry*100; }
+function bonoPnl(r) {
+  if(!r.entry||!r.current) return null;
+  const costBasis = (r.qty||0)*r.entry;
+  if(!costBasis) return null;
+  const totalReturn = (r.qty||0)*(r.current-r.entry) + (r.cobros||0);
+  return totalReturn/costBasis*100;
+}
+function bonoPnlMonto(r) {
+  if(!r.entry||!r.current) return '—';
+  const monto = (r.qty||0)*(r.current-r.entry) + (r.cobros||0);
+  const f = fmtM(monto);
+  if(f==='—') return f;
+  return (monto>=0?'+':'')+f;
+}
 
 function totalUSD(section) {
   if(section==='stocks')  return state.stocks.reduce((s,r)=>s+stockUSD(r),0);
@@ -831,6 +845,7 @@ function renderBonos() {
       <td class="td-mono"><input class="inline-input td-mono" type="number" value="${r.current}" step="0.01" style="width:60px;" oninput="upd('bonos',${r.id},'current',+this.value)"/></td>
       <td class="td-mono col-monto">${fmtM((r.qty||0)*(r.current||0))}</td>
       <td class="td-mono ${pc}">${fmtPct(pnl)}</td>
+      <td class="td-mono ${pc}">${bonoPnlMonto(r)}</td>
       <td><select class="inline-input td-muted" style="width:50px;cursor:pointer;" onchange="upd('bonos',${r.id},'tipo',this.value)">
         <option value="HD"  ${(r.tipo||'HD')==='HD' ?'selected':''}>HD</option>
         <option value="CER" ${(r.tipo||'HD')==='CER'?'selected':''}>CER</option>
@@ -919,8 +934,8 @@ function renderHero() {
   const gt = grandTotal();
   const fxVal = fx();
 
-  // P&L: comparar PxQ mercado vs PxQ costo, ambos en USD
-  let totalCost=0, totalVal=0;
+  // P&L: comparar PxQ mercado vs PxQ costo, ambos en USD (+ cobros de renta/amortización)
+  let totalCost=0, totalVal=0, totalCobros=0;
   state.stocks.forEach(r=>{
     const pxqMercado = (r.qty||0)*(r.current||0);
     const pxqCosto   = (r.qty||0)*(r.entry||0);
@@ -936,13 +951,15 @@ function renderHero() {
       totalVal  += (r.qty||0)*(r.current||0)/100;
       totalCost += (r.qty||0)*(r.entry||0)  /100;
     }
+    totalCobros += (r.cobros||0)/fx();
   });
   state.ons.forEach(r=>{
     totalVal  += (r.qty||0)*(r.current||0)/fx();
     totalCost += (r.qty||0)*(r.entry||0)  /fx();
+    totalCobros += (r.cobros||0)/fx();
   });
-  const pnlPct = totalCost>0?(totalVal-totalCost)/totalCost*100:null;
-  const pnlAbs = totalCost>0?(totalVal-totalCost)*fx():null;
+  const pnlPct = totalCost>0?(totalVal+totalCobros-totalCost)/totalCost*100:null;
+  const pnlAbs = totalCost>0?(totalVal+totalCobros-totalCost)*fx():null;
   const pc = pnlClass(pnlPct);
 
   document.getElementById('hero-usd').textContent = fmtUSD(gt);
