@@ -704,7 +704,7 @@ try {
     // Solo restaurar configuración del usuario, no los datos de posiciones
     if (saved.clientName) state.clientName = saved.clientName;
     // fx fijo desde el código: no se restaura el valor guardado del navegador
-    if (saved.caucion !== undefined) state.caucion = saved.caucion;
+    // caucion fija desde el código: no se restaura el valor guardado del navegador (mismo criterio que fx)
     // cash fijo desde el código: no se restaura el valor guardado del navegador (mismo criterio que fx)
   }
 } catch(e) {}
